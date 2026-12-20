@@ -41,7 +41,7 @@ export default async function Footer() {
             <Link href="/#how" className={link}>How it works</Link>
             <Link href="/help" className={link}>Help &amp; FAQ</Link>
             <a href={`mailto:${supportEmail}`} className={link}>Contact support</a>
-            <Link href="/help" className={link}>Report a listing</Link>
+            <Link href="/help#support" className={link}>Report a listing</Link>
           </nav>
           <nav aria-label="Company" className={col}>
             <strong className="text-white">Company</strong>
