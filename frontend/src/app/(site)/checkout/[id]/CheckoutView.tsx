@@ -57,7 +57,7 @@ export default function CheckoutView({ id }: { id: string }) {
         <p className="text-base text-[#4A4658]">Check the details, then pay on Khalti’s secure page.</p>
       </div>
 
-      <OrderBookCard image={book.image} title={book.title} author={book.author} condition={book.condition} seller={shortName(book.seller.name)}>
+      <OrderBookCard image={book.image} title={book.title} author={book.author} condition={book.condition} seller={book.seller.name}>
         <Line label="Book price" value={rs(book.price)} />
         <Line label="Total to pay" value={rs(book.price)} bold />
       </OrderBookCard>

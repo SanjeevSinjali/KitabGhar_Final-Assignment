@@ -113,7 +113,7 @@ export default async function BookPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-3.5 rounded-2xl border border-line bg-white p-[18px]">
             <Avatar name={book.seller.name} src={book.seller.avatar} size={52} />
             <span className="flex min-w-40 flex-1 flex-col gap-[3px]">
-              <strong className="text-base">{shortName(book.seller.name)}</strong>
+              <strong className="text-base">{book.seller.name}</strong>
               <span className="text-[13px] text-muted">Seller · member since {yearOf(book.seller.createdAt)}</span>
             </span>
             <Link href={`/sellers/${book.seller._id}`} className="text-sm font-bold no-underline">View profile →</Link>

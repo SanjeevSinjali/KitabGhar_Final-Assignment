@@ -26,7 +26,7 @@ export default function SellerView({ id }: { id: string }) {
       .then((d) => {
         setSeller(d.seller);
         setBooks(d.books);
-        document.title = `${shortName(d.seller.name)} · KitabGhar`;
+        document.title = `${d.seller.name} · KitabGhar`;
       })
       .catch((e) => setError(e.message));
   }, [id]);
@@ -67,7 +67,7 @@ export default function SellerView({ id }: { id: string }) {
           </span>
         )}
         <div className="flex min-w-[220px] flex-1 flex-col gap-1.5">
-          <h1 className="font-display text-[36px] font-bold leading-[1.1]">{shortName(seller.name)}</h1>
+          <h1 className="font-display text-[36px] font-bold leading-[1.1]">{seller.name}</h1>
           {since && <span className="text-[15px] text-muted">Selling on KitabGhar since {since}</span>}
         </div>
         <dl className="flex gap-8">
