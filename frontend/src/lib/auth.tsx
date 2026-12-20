@@ -38,9 +38,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(async () => {
     await api("/auth/logout", { method: "POST" }).catch(() => {});
-    setUser(null);
-    router.push("/");
-    router.refresh();
+    window.location.assign("/"); // full reload: clears everything the old account left in memory
   }, [router]);
 
   return (
