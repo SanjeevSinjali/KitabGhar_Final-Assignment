@@ -28,3 +28,8 @@ export function useSettings() {
   }, []);
   return data;
 }
+
+// After the admin saves settings, forget the old copy
+export function resetSettingsCache() {
+  cache = null;
+}
