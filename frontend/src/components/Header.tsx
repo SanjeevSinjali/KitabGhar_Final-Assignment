@@ -81,10 +81,10 @@ export default function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-7 gap-y-5 px-8 py-3.5">
+      <div className="mx-auto flex max-w-[1200px] flex-nowrap items-center gap-x-6 px-8 py-3.5 [&>*]:shrink-0">
         <Logo />
 
-        <form role="search" onSubmit={onSearch} className="flex h-11 max-w-[400px] flex-[1_1_260px] items-center gap-2.5 rounded-full border border-[#E3DED4] bg-[#F4F1EB] px-4">
+        <form role="search" onSubmit={onSearch} className="flex h-11 min-w-[180px] max-w-[400px] flex-[1_1_400px] shrink! items-center gap-2.5 rounded-full border border-[#E3DED4] bg-[#F4F1EB] px-4">
           <Search className="size-[18px] text-muted" aria-hidden />
           <label htmlFor="hdr-search" className="sr-only">
             Search books
@@ -99,13 +99,13 @@ export default function Header() {
           />
         </form>
 
-        <nav aria-label="Main" className="flex gap-6 text-sm font-medium">
+        <nav aria-label="Main" className="hidden shrink-0 gap-6 whitespace-nowrap text-sm font-medium lg:flex">
           <Link href="/browse" className="text-body no-underline hover:text-brand">Browse</Link>
           <Link href="/#categories" className="text-body no-underline hover:text-brand">Categories</Link>
           <Link href="/#how" className="text-body no-underline hover:text-brand">How it works</Link>
         </nav>
 
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <div className="ml-auto flex shrink-0 flex-nowrap items-center gap-2">
           {loading ? (
             <span className="h-11 w-48" aria-hidden /> // keeps the space while checking who is logged in
           ) : !user ? (
@@ -113,10 +113,10 @@ export default function Header() {
               <Link href="/login?next=/wishlist" aria-label="Wishlist (log in first)" className={iconBtn}>
                 <Heart className="size-5" />
               </Link>
-              <Link href="/login" className="flex h-11 items-center px-3 text-sm font-semibold text-ink no-underline">
+              <Link href="/login" className="flex h-11 items-center whitespace-nowrap px-3 text-sm font-semibold text-ink no-underline">
                 Log in
               </Link>
-              <Link href="/login?next=/sell" className="flex h-11 items-center rounded-[10px] bg-brand px-[18px] text-sm font-semibold text-white no-underline hover:bg-brand-dark">
+              <Link href="/login?next=/sell" className="flex h-11 shrink-0 items-center whitespace-nowrap rounded-[10px] bg-brand px-[18px] text-sm font-semibold text-white no-underline hover:bg-brand-dark">
                 Sell a book
               </Link>
             </>
@@ -189,7 +189,7 @@ export default function Header() {
                   className="flex h-11 items-center gap-2 rounded-full border border-[#E3DED4] bg-white pl-1 pr-2.5"
                 >
                   <Avatar name={user.name} src={user.avatar} />
-                  <span className="text-sm font-semibold text-ink">{firstName}</span>
+                  <span className="max-w-[110px] truncate whitespace-nowrap text-sm font-semibold text-ink">{firstName}</span>
                   <ChevronDown className="size-4 text-muted" aria-hidden />
                 </button>
                 {menu.open && (
@@ -212,7 +212,7 @@ export default function Header() {
                 )}
               </div>
 
-              <Link href="/sell" className="flex h-11 items-center rounded-[10px] bg-brand px-[18px] text-sm font-semibold text-white no-underline hover:bg-brand-dark">
+              <Link href="/sell" className="flex h-11 shrink-0 items-center whitespace-nowrap rounded-[10px] bg-brand px-[18px] text-sm font-semibold text-white no-underline hover:bg-brand-dark">
                 Sell a book
               </Link>
             </>
