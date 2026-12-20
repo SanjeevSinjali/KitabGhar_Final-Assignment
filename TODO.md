@@ -1,0 +1,8 @@
+# KitabGhar – things to do before the final demo
+
+- [ ] Khalti: replace the PUBLIC sample key in backend/.env with my own key
+      1. Sign up as a merchant at https://dev.khalti.com/ (OTP 987654)
+      2. Copy the "Live secret key" from Keys
+      3. Replace the KHALTI_SECRET_KEY line in backend/.env
+      4. Restart the backend (Ctrl+C, npm run dev)
+- [ ] Change the MongoDB password and the Gmail app password (they were shared in chat)
