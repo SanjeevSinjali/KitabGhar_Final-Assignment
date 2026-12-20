@@ -6,6 +6,7 @@ import { PurchaseModel } from "../models/purchase.model";
 import { AppError } from "../utils/AppError";
 import { validate } from "../utils/validate";
 import { initiatePayment, lookupPayment } from "../utils/khalti";
+import { notify } from "../utils/notify";
 
 const KHALTI_MIN_RUPEES = 10;
 
@@ -82,7 +83,13 @@ export const verifyPurchase: RequestHandler = async (req, res) => {
     purchase.paidAt = new Date();
     purchase.status = sold ? "completed" : "refund_needed";
     await purchase.save();
-    // (Notifications for buyer and seller come in the next feature)
+    const title = purchase.bookSnapshot?.title ?? "your book";
+    if (sold) {
+      await notify(purchase.buyer, "payment_completed", "Payment completed", `You paid Rs. ${purchase.amount} with Khalti for “${title}”.`, "/purchases");
+      await notify(purchase.seller, "book_sold", "Your book sold", `${req.user!.name} bought your book “${title}” for Rs. ${purchase.amount}.`, "/my-listings");
+    } else {
+      await notify(purchase.buyer, "refund_needed", "Refund needed", `Someone bought “${title}” just before you. Your Rs. ${purchase.amount} will be refunded.`, "/purchases");
+    }
   } else if (["User canceled", "Expired", "Refunded", "Partially Refunded"].includes(result.status)) {
     purchase.status = "failed";
     await purchase.save();
