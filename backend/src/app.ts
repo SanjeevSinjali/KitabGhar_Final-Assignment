@@ -8,6 +8,8 @@ import sellerRoutes from "./routes/seller.routes";
 import wishlistRoutes from "./routes/wishlist.routes";
 import purchaseRoutes from "./routes/purchase.routes";
 import notificationRoutes from "./routes/notification.routes";
+import adminRoutes from "./routes/admin.routes";
+import settingsRoutes from "./routes/settings.routes";
 import { notFound, errorHandler } from "./middleware/errorHandler";
 import { UPLOADS_DIR } from "./middleware/upload";
 
@@ -39,6 +41,8 @@ app.use("/api/v1/sellers", sellerRoutes);
 app.use("/api/v1/wishlist", wishlistRoutes);
 app.use("/api/v1/purchases", purchaseRoutes);
 app.use("/api/v1/notifications", notificationRoutes);
+app.use("/api/v1/settings", settingsRoutes);
+app.use("/api/v1/admin", adminRoutes);
 
 // These two must stay LAST
 app.use(notFound);
