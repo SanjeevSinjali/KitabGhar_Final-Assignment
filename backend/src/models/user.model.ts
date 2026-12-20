@@ -9,14 +9,22 @@ const userSchema = new Schema(
     avatar: { type: String, default: "" },
     role: { type: String, enum: ["user", "admin"], default: "user" },
     provider: { type: String, enum: ["local", "google"], default: "local" },
+
+    // Forgot password / change password (all hidden by default)
+    resetCodeHash: { type: String, select: false },   // the 6-digit code, scrambled
+    resetCodeExpires: { type: Date, select: false },  // 10 minutes after sending
+    resetAttempts: { type: Number, default: 0, select: false }, // wrong tries
   },
   { timestamps: true }
 );
 
-// Never send the password or __v to the frontend
+// Never send private fields to the frontend
 userSchema.set("toJSON", {
   transform: (_doc, ret: Record<string, unknown>) => {
     delete ret.password;
+    delete ret.resetCodeHash;
+    delete ret.resetCodeExpires;
+    delete ret.resetAttempts;
     delete ret.__v;
     return ret;
   },
