@@ -3,6 +3,7 @@ import { isValidObjectId } from "mongoose";
 import { WishlistModel } from "../models/wishlist.model";
 import { BookModel } from "../models/book.model";
 import { AppError } from "../utils/AppError";
+import { notify } from "../utils/notify";
 
 // GET /api/v1/wishlist   (the Wishlist page)
 export const getWishlist: RequestHandler = async (req, res) => {
@@ -33,11 +34,15 @@ export const addToWishlist: RequestHandler = async (req, res) => {
   }
 
   // upsert = "add it if it's not there yet", so saving twice is harmless
-  await WishlistModel.updateOne(
+  const result = await WishlistModel.updateOne(
     { user: req.user!._id, book: book._id },
     { $setOnInsert: { user: req.user!._id, book: book._id } },
     { upsert: true }
   );
+  // Only tell the seller the first time (not when someone presses Undo later)
+  if (result.upsertedCount) {
+    await notify(book.seller, "wishlist_add", "Someone saved your book", `${req.user!.name} added “${book.title}” to their wishlist.`, "/my-listings");
+  }
   res.status(201).json({ message: "Saved to your wishlist." });
 };
 
