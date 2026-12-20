@@ -1,4 +1,4 @@
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 
 const make = (minutes: number, limit: number, message: string) =>
   rateLimit({

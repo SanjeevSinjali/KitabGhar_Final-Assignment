@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { register, login, logout, me } from "../controllers/auth.controller";
+import { googleLogin } from "../controllers/google.controller";
 import { forgotPassword, verifyResetCode, resetPassword } from "../controllers/password.controller";
 import { protect } from "../middleware/auth";
 import { authLimiter, emailLimiter, codeLimiter } from "../middleware/rateLimit";
@@ -9,6 +10,7 @@ const router = Router();
 // Accounts
 router.post("/register", authLimiter, register);
 router.post("/login", authLimiter, login);
+router.post("/google", authLimiter, googleLogin);
 router.post("/logout", logout);
 router.get("/me", protect, me);
 
