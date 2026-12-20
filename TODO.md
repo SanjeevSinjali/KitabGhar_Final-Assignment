@@ -6,3 +6,5 @@
       3. Replace the KHALTI_SECRET_KEY line in backend/.env
       4. Restart the backend (Ctrl+C, npm run dev)
 - [ ] Change the MongoDB password and the Gmail app password (they were shared in chat)
+- [ ] Test a real Khalti payment (Khalti sandbox was down on 20 Dec):
+      buy a book → pay with 9800000001 / MPIN 1111 / OTP 987654 → check "My purchases" and that the book shows Sold
