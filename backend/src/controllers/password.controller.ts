@@ -10,7 +10,7 @@ import { forgotSchema, verifyCodeSchema, resetSchema } from "../validators/auth.
 const WRONG_CODE = "That code isn't right. Try again or resend it.";
 
 // Shared check used by step 2 and step 3
-async function checkCode(email: string, code: string) {
+export async function checkCode(email: string, code: string) {
   const user = await UserModel.findOne({ email }).select("+resetCodeHash +resetCodeExpires +resetAttempts");
 
   if (!user || !user.resetCodeHash || !user.resetCodeExpires) {
