@@ -5,6 +5,9 @@ import helmet from "helmet";
 import authRoutes from "./routes/auth.routes";
 import bookRoutes from "./routes/book.routes";
 import sellerRoutes from "./routes/seller.routes";
+import wishlistRoutes from "./routes/wishlist.routes";
+import purchaseRoutes from "./routes/purchase.routes";
+import notificationRoutes from "./routes/notification.routes";
 import { notFound, errorHandler } from "./middleware/errorHandler";
 import { UPLOADS_DIR } from "./middleware/upload";
 
@@ -33,6 +36,9 @@ app.get("/", (_req, res) => {
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/books", bookRoutes);
 app.use("/api/v1/sellers", sellerRoutes);
+app.use("/api/v1/wishlist", wishlistRoutes);
+app.use("/api/v1/purchases", purchaseRoutes);
+app.use("/api/v1/notifications", notificationRoutes);
 
 // These two must stay LAST
 app.use(notFound);

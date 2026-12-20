@@ -6,6 +6,7 @@ import { UserModel } from "../models/user.model";
 import { AppError } from "../utils/AppError";
 import { validate } from "../utils/validate";
 import { UPLOADS_DIR } from "../middleware/upload";
+import { notify } from "../utils/notify";
 import { createBookSchema, updateBookSchema, listBooksSchema } from "../validators/book.validator";
 
 // Only these seller details are ever shown publicly (never the email)
@@ -84,6 +85,7 @@ export const createBook: RequestHandler = async (req, res) => {
   try {
     const data = validate(createBookSchema, req.body);
     const book = await BookModel.create({ ...data, image: imagePathOf(req.file), seller: req.user!._id });
+    await notify(req.user!._id, "book_listed", "Listing published", `You listed “${book.title}” for Rs. ${book.price}.`, "/my-listings");
     res.status(201).json({ book });
   } catch (err) {
     await removeImage(imagePathOf(req.file)); // don't keep photos of failed listings
