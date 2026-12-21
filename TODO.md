@@ -8,3 +8,6 @@
 - [ ] Change the MongoDB password and the Gmail app password (they were shared in chat)
 - [ ] Test a real Khalti payment (Khalti sandbox was down on 20 Dec):
       buy a book → pay with 9800000001 / MPIN 1111 / OTP 987654 → check "My purchases" and that the book shows Sold
+
+- [ ] After deploy: set NEXT_PUBLIC_SITE_URL in Vercel to the real site address, then test the share image preview on Messenger/WhatsApp
+- [ ] Decide: should the uploaded share image also show on the website (e.g. home page banner)?

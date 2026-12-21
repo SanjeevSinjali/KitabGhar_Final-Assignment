@@ -138,7 +138,7 @@ export const sellerProfile: RequestHandler = async (req, res) => {
   if (!seller) throw new AppError(404, "This seller doesn't exist.");
 
   const [books, soldCount] = await Promise.all([
-    BookModel.find({ seller: seller._id, status: "active" }).sort("-createdAt"),
+    BookModel.find({ seller: seller._id }).populate("seller", SELLER_PUBLIC).sort("-createdAt"),
     BookModel.countDocuments({ seller: seller._id, status: "sold" }),
   ]);
 

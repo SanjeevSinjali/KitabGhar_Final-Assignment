@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* KitabGhar design tokens (from the Style guide board) */
+@theme {
+  --color-brand: #3D2C8D;        /* Indigo – primary buttons, links, focus */
+  --color-brand-dark: #2A1D6B;
+  --color-brand-tint: #ECE8F8;   /* "Good" chip, selected */
+  --color-accent: #B0306E;       /* Crimson – heading underline, "Ghar" */
+  --color-mustard: #E0B04A;      /* Highlights, promo cards */
+  --color-ink: #1B1830;          /* Headings, main text */
+  --color-night: #17142B;        /* Footer */
+  --color-body: #3F3B4C;         /* Paragraphs */
+  --color-muted: #5E5A6B;        /* Hints, captions */
+  --color-line: #E8E4DC;         /* Card borders, dividers */
+  --color-line-strong: #D6CFC2;  /* Input and secondary-button borders */
+  --color-cream: #F7F5F0;        /* Site background */
+  --color-mist: #F6F4F9;         /* Account pages background */
+  --color-field: #F5F5F8;        /* Account input background */
+  --color-field-line: #E4E2EA;
+  --color-success: #17603C;
+  --color-success-tint: #E3F2EA;
+  --color-danger: #B3261E;
+  --color-warn: #8A4F06;
+  --color-warn-tint: #FBEFD9;
+}
+
+/* Fonts come from next/font (see layout.tsx) */
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  a { @apply text-brand; }
+  /* A clear focus ring for keyboard users, everywhere */
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+}
