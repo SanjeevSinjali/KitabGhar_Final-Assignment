@@ -40,6 +40,19 @@ export default async function HomePage() {
   const covers = books.map((b) => b.image);
   const cover = (i: number) => covers[i % Math.max(covers.length, 1)];
 
+  // Covers for each hero slide: the slide's own category if its link has one, otherwise a mix
+  const HERO_MIX = ["Fiction", "Self-Help", "Biography", "Non-Fiction", "Children's", "Comics"];
+  const catCovers = async (c: string, n: number) =>
+    ((await serverGet<List>(`/books?category=${encodeURIComponent(c)}&limit=${n}`, 60))?.books ?? []).map((b) => b.image);
+  const heroSets = await Promise.all(
+    (settings?.hero ?? []).map(async (s, n) => {
+      const m = /category=([^&]+)/.exec(s.link ?? "");
+      if (m) return catCovers(decodeURIComponent(m[1]), 3);
+      const cats = [...HERO_MIX, ...HERO_MIX].slice((n * 3) % HERO_MIX.length, ((n * 3) % HERO_MIX.length) + 3);
+      return (await Promise.all(cats.map((c) => catCovers(c, 1)))).flat();
+    }),
+  );
+
   const tiles = [
     { title: "Just listed.", text: "Fresh books from readers this week.", cta: "Browse now", href: "/browse", bg: "#B0306E", img: cover(0) },
     { title: "Academic books.", text: "Textbooks, guides and exam prep.", cta: "Shop textbooks", href: "/browse?category=Academic", bg: "#0F6B63", img: academic?.books[0]?.image ?? cover(1) },
@@ -48,7 +61,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {settings?.hero?.length ? <HeroSlider slides={settings.hero} covers={covers} /> : null}
+      {settings?.hero?.length ? <HeroSlider slides={settings.hero} covers={covers} coverSets={heroSets} /> : null}
 
       {/* Trust bar */}
       <section aria-label="Why KitabGhar is safe" className="border-y border-line bg-white">

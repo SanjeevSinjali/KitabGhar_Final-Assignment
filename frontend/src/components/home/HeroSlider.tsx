@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Settings } from "@/lib/types";
 
-const SECONDS = 5; // how long each slide stays
+const SECONDS = 3; // how long each slide stays
 
 // A cover inside a fixed book-shaped frame, so every cover has the same shape
 function Cover({ src, className }: { src?: string; className: string }) {
@@ -18,12 +18,20 @@ function Cover({ src, className }: { src?: string; className: string }) {
   );
 }
 
-export default function HeroSlider({ slides, covers }: { slides: Settings["hero"]; covers: string[] }) {
+export default function HeroSlider({
+  slides,
+  covers,
+  coverSets,
+}: {
+  slides: Settings["hero"];
+  covers: string[];
+  coverSets?: string[][]; // covers chosen for each slide (falls back to `covers`)
+}) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const slide = slides[i] ?? slides[0];
 
-  // Next slide every 5 seconds, back to the first after the last (pauses while the mouse is over it)
+  // Next slide every 3 seconds, back to the first after the last (pauses while the mouse is over it)
   useEffect(() => {
     if (paused || slides.length < 2) return;
     const t = setInterval(() => setI((n) => (n + 1) % slides.length), SECONDS * 1000);
@@ -31,7 +39,10 @@ export default function HeroSlider({ slides, covers }: { slides: Settings["hero"
   }, [paused, slides.length]);
 
   if (!slide) return null;
-  const at = (k: number) => (covers.length ? covers[(i * 3 + k) % covers.length] : undefined);
+  const own = coverSets?.[i]?.filter(Boolean) ?? [];
+  const pool = own.length ? own : covers;
+  const offset = own.length ? 0 : i * 3;
+  const at = (k: number) => (pool.length ? pool[(offset + k) % pool.length] : undefined);
   const [front, back, small] = [at(0), at(1), at(2)];
 
   return (
@@ -49,7 +60,7 @@ export default function HeroSlider({ slides, covers }: { slides: Settings["hero"
           </Link>
         </div>
 
-        {covers.length > 0 && (
+        {pool.length > 0 && (
           <div className="flex min-w-0 flex-[1_1_420px] justify-center" aria-hidden>
             <div className="relative aspect-[360/332] w-full max-w-[440px]">
               <Cover src={back} className="left-0 top-[13.3%] aspect-[65/100] w-[33%] shadow-[0_4px_12px_rgba(27,24,48,0.10)]" />
