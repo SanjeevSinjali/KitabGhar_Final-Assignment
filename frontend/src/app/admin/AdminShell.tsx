@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, LayoutDashboard, Megaphone, Settings, Users } from "lucide-react";
+import { LogoMark } from "@/components/Logo";
 import RequireAuth from "@/components/RequireAuth";
 import { useAuth } from "@/lib/auth";
 import { initials } from "@/lib/format";
@@ -24,8 +25,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-[1280px] items-center gap-4 px-8 py-3.5">
           <Link href="/" className="flex shrink-0 items-center gap-2.5 no-underline">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="" className="h-[22px] w-auto" />
+            <LogoMark size={36} />
             <span className="font-display text-xl font-bold text-ink">KitabGhar</span>
           </Link>
           <span className="rounded-full bg-warn-tint px-2.5 py-1 text-xs font-bold text-warn">Admin</span>
