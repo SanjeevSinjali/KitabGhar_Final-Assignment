@@ -1,27 +1,25 @@
 import Link from "next/link";
 
-// The book icon inside a soft circle — used everywhere the logo appears
-export function LogoMark({ size = 44, light = false }: { size?: number; light?: boolean }) {
+// The KitabGhar badge: stacked books in the soft light circle (file: public/brand/kitabghar-mark.svg)
+export function LogoMark({ size = 44, fill = false }: { size?: number; fill?: boolean; light?: boolean }) {
   return (
-    <span
-      aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-full ${
-        light ? "bg-white" : "bg-[#F6F3FB] shadow-[0_6px_18px_rgba(61,44,141,0.12)]"
-      }`}
-      style={{ width: size, height: size }}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.png" alt="" className="object-contain" style={{ width: Math.round(size * 0.6), height: Math.round(size * 0.3) }} />
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/brand/kitabghar-mark.svg"
+      alt=""
+      aria-hidden="true"
+      className="shrink-0 rounded-full shadow-[0_6px_18px_rgba(61,44,141,0.12)]"
+      style={fill ? { width: "100%", height: "100%" } : { width: size, height: size }}
+    />
   );
 }
 
 export default function Logo({ light = false, href = "/" }: { light?: boolean; href?: string }) {
   return (
     <Link href={href} className={`flex items-center gap-3 no-underline ${light ? "text-white" : "text-ink"}`} aria-label="KitabGhar home">
-      <LogoMark light={light} />
+      <LogoMark />
       <span className="font-display text-[22px] font-bold">
-        Kitab<span className={light ? "" : "text-accent"}>Ghar</span>
+        Kitab<span className={light ? "text-[#E58BB5]" : "text-accent"}>Ghar</span>
       </span>
     </Link>
   );
