@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/Logo";
 import Link from "next/link";
 
 // The centred white card used by Log in, Sign up and Forgot password
@@ -20,8 +21,7 @@ export default function AuthCard({
     >
       <Link href="/" aria-label="KitabGhar home" className="flex items-center gap-3 self-center text-ink no-underline">
         <span className="flex size-[52px] items-center justify-center rounded-full border border-[#ECE4F4] bg-gradient-to-br from-[#F6EEFB] to-[#FBE7F0] shadow-[0_8px_20px_rgba(61,44,141,0.14)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="" className="h-4 w-9 object-contain" />
+          <LogoMark fill />
         </span>
         <span className="font-display text-2xl font-bold tracking-[-0.3px]">
           Kitab<span className="text-accent">Ghar</span>
