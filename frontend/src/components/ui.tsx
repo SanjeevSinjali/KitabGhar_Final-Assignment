@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AvatarImg from "./AvatarImg";
 import { useState } from "react";
 import { Eye, EyeOff, Loader2, AlertCircle } from "lucide-react";
 import type { Condition } from "@/lib/types";
@@ -52,11 +53,7 @@ export function ConditionBadge({ condition, className = "" }: { condition: Condi
 
 /* ---------- Avatar: photo, or initials ---------- */
 export function Avatar({ name, src, size = 34 }: { name: string; src?: string; size?: number }) {
-  if (src) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" width={size} height={size} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />;
-  }
-  return (
+  const letters = (
     <span
       aria-hidden
       className="flex shrink-0 items-center justify-center rounded-full bg-[#F8E4EE] font-bold text-[#9E2A62]"
@@ -65,6 +62,7 @@ export function Avatar({ name, src, size = 34 }: { name: string; src?: string; s
       {initials(name)}
     </span>
   );
+  return src ? <AvatarImg src={src} size={size} fallback={letters} /> : letters;
 }
 
 /* ---------- Empty state ---------- */
