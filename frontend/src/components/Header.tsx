@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, Heart, Bell, ChevronDown } from "lucide-react";
 import Logo from "./Logo";
+import SearchBox from "./SearchBox";
 import { Avatar } from "./ui";
 import { useAuth } from "@/lib/auth";
 import { api } from "@/lib/api";
@@ -84,20 +85,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-[1200px] flex-nowrap items-center gap-x-6 px-8 py-3.5 [&>*]:shrink-0">
         <Logo />
 
-        <form role="search" onSubmit={onSearch} className="flex h-11 min-w-[180px] max-w-[400px] flex-[1_1_400px] shrink! items-center gap-2.5 rounded-full border border-[#E3DED4] bg-[#F4F1EB] px-4">
-          <Search className="size-[18px] text-muted" aria-hidden />
-          <label htmlFor="hdr-search" className="sr-only">
-            Search books
-          </label>
-          <input
-            id="hdr-search"
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search by title or author"
-            className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted"
-          />
-        </form>
+        <SearchBox />
 
         <nav aria-label="Main" className="hidden shrink-0 gap-6 whitespace-nowrap text-sm font-medium lg:flex">
           <Link href="/browse" className="text-body no-underline hover:text-brand">Browse</Link>
